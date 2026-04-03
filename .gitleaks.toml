@@ -1,0 +1,11 @@
+title = "AdMuscle gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Ignore placeholder-only example files"
+paths = [
+  '''(^|/)saas-backend/\.env\.example$''',
+  '''(^|/)google-ads-copilot-main/data/google-ads-adc-authorized-user\.template\.json$''',
+]

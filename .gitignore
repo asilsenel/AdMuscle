@@ -28,6 +28,7 @@ credentials/
 tokens/
 tmp/
 tmp-*/
+.reports/
 
 credentials.json
 token.json
