@@ -9,6 +9,8 @@ __pycache__/
 !.env.*.example
 .venv/
 node_modules/
+dist/
+*.tsbuildinfo
 *.log
 *.sqlite
 *.sqlite3
@@ -39,6 +41,7 @@ authorized-user.json
 google-ads-adc-authorized-user.json
 google-ads-mcp.config.json
 
+front-end/*/screen.png
 saas-backend/.env
 saas-backend/var/
 saas-backend/app/__pycache__/

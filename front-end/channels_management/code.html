@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AdMuscle | Channels Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container": "#eceef0",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed": "#002113",
+                        "outline": "#777587",
+                        "tertiary-container": "#006e4b",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#6ffbbe",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#565e74",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-primary": "#c3c0ff",
+                        "secondary-container": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-container": "#dad7ff",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-container": "#67f4b7",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#464555",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#005338"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f7f9fb] dark:bg-slate-900 border-r border-slate-200/10 flex flex-col gap-1 p-4">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">hub</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold tracking-tighter text-slate-900 dark:text-white">AdMuscle</h1>
+<p class="text-[10px] uppercase tracking-[0.1em] text-slate-500 font-bold">Media OS</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm rounded-lg hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">hub</span> Channels
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span> Recommendations
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">checklist_rtl</span> Approval Queue
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">play_circle</span> Executions
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">science</span> Experiments
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">palette</span> Creatives
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">health_and_safety</span> Tracking Health
+            </a>
+</nav>
+<div class="mt-auto pt-4 flex flex-col gap-1 border-t border-slate-200/10">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 text-sm font-medium tracking-tight" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span> Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-64 right-0 h-16 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between px-8 border-b border-slate-200/10">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">Channels Management</h2>
+<div class="h-4 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+                    Systems Operational
+                </div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-[20px]">search</span>
+<input class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="Search accounts..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-indigo-600 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close-up professional headshot of a female marketing executive with a confident expression in a bright modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzp8sxSivb8_tVYgEIlNgHkdidhcmdk-zcfamHxRPMABFjOtzIBNJwE-SZzyxm_IcVmg4bbESw-KgB1JOKJthlPKb8U3SUqizaWPV9EpIeYs5fA2ie5kiF2c4xfRMUSSMymKK7sl9yRZFanerS5ubMOgBe2kuWImB8Mz2MMCEZ6PcveVGr89ieDZjBnBTyVEnbPFPumk4hfMuKSjCYVZuddoeV16dArP-Lw3mT6H8w2r6vSHK521JB2NcaL-ev1olehnrmz3TXMIE"/>
+</div>
+</div>
+</div>
+</header>
+<div class="pt-24 px-8 pb-12 max-w-7xl mx-auto">
+<!-- Quick Connect Section -->
+<section class="mb-12">
+<div class="mb-6">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-1">Add New Channel</h3>
+<p class="text-slate-500 text-sm">Expand your media reach with one-click integrations.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Platform Connect Cards -->
+<div class="group bg-surface-container-lowest p-4 rounded-xl border-outline-variant/15 border border-dashed hover:border-primary/50 transition-all cursor-pointer flex flex-col items-center justify-center gap-3 text-center">
+<div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center group-hover:scale-110 transition-transform">
+<img alt="Meta" class="w-6 h-6 object-contain" data-alt="Blue Meta logo icon on a clean white background with soft rounded edges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL9ukBIkWpL9dd1VAGGn_S8nGPkE7uMX0kcUPVkR95mOo9E5X2SktBUq8uI4JebXFeak-pbKv5FVYG_tEqhN_91Ww5T_ypaoBmB0U-7BpJvYOkEutJgWKqZ530gbz3Y6gOWm8pOgfbyoH5LYwXwENwRe-s3ZzNO-y93ySP3j3JpFGSnWRGjTfAMApIXFtSx4vnRTDCNVYJxCSX6TnlhQCkCCufLgOr5bXdjkyyLQrCa9Zq0LrdhqSLu0CNC9JNsU8soOEIrFFemCM"/>
+</div>
+<span class="text-xs font-bold tracking-tight text-slate-700">Meta Ads</span>
+</div>
+<div class="group bg-surface-container-lowest p-4 rounded-xl border-outline-variant/15 border border-dashed hover:border-primary/50 transition-all cursor-pointer flex flex-col items-center justify-center gap-3 text-center">
+<div class="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center group-hover:scale-110 transition-transform">
+<img alt="Google" class="w-6 h-6 object-contain" data-alt="Multi-colored Google G icon on a white square background with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3UmZeN2rW-psSjxXKg9fj6Ixr5zRs8Cd-7E-l6S8JxKrGApzCvNiQqYfxfCxWAIq4-jOZ9SvVSK2SxHHHxzSKxYV42J4XnDdnG7QPJfFxPoelr4xEWOt-N7Jg9FptFB_ZrnmZcx_wqew14JLixlv-pAIZ3hxvjWfuZg6Q6ZOr5ps4ZbhFa7-wufMdm3Xq1convr2BCjXGrmZzQp0I9f4VpiP9oFCDWm-1VJQKlPmagIJMSXaCOG_0lAy3cNX_JMm3dn_zGGNvVUo"/>
+</div>
+<span class="text-xs font-bold tracking-tight text-slate-700">Google Ads</span>
+</div>
+<div class="group bg-surface-container-lowest p-4 rounded-xl border-outline-variant/15 border border-dashed hover:border-primary/50 transition-all cursor-pointer flex flex-col items-center justify-center gap-3 text-center">
+<div class="w-12 h-12 rounded-lg bg-black/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+<img alt="TikTok" class="w-6 h-6 object-contain" data-alt="TikTok music note logo in black and neon cyan on a clean minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR6z0xmvt98C_H4cl05viEPx0TG3gxS-WfhbOd9i4F3edZLMBmFUhZGfl5jYI-ToDdBGGpoSQ23xwVLTtom4fa1oGcfplWBjk7hXT2d7AwBu7IcijwHjqj6atAK2vT9zrSUa-csdVBGLoPx-rbERTevZKSBA7uaa4ZgsO97s4p94EtpHZ8JoHgJlQwmvEQzLFFaci_y3GzbY1bAF7gYRzv2UD-eE4oJBRuoAQx0Dwv-FPb_wj-gi9r9i50ctWBhWpgKguDbGmIOKw"/>
+</div>
+<span class="text-xs font-bold tracking-tight text-slate-700">TikTok</span>
+</div>
+<div class="group bg-surface-container-lowest p-4 rounded-xl border-outline-variant/15 border border-dashed hover:border-primary/50 transition-all cursor-pointer flex flex-col items-center justify-center gap-3 text-center">
+<div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center group-hover:scale-110 transition-transform">
+<img alt="LinkedIn" class="w-6 h-6 object-contain" data-alt="LinkedIn professional blue square logo with white text on a clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy-KQkrMwYra-yR_0RoCfzeEBaOcob-CGPAG402BGuceK7Ba1yOVYw78dvk0Z1NLSqgHunTxEsy7_Zksv5EmyDHnlfcNp4qPbsNGIwOrr0mFV7upFJ-OCqfBJW1_P-1iUL-zIGjNGli_uDAhS8vdwsDJ3X-Zp3TqnIiEbeteSLHSsfp6KbKZNVw_pl0uWPm4QsbJOCLtgA7LpHTilEmXiNqXZRttLDexvtm8cHTIbi4TlIlviYGGyziJwSeLY4zqW317_gwag5V8Y"/>
+</div>
+<span class="text-xs font-bold tracking-tight text-slate-700">LinkedIn</span>
+</div>
+<div class="group bg-surface-container-lowest p-4 rounded-xl border-outline-variant/15 border border-dashed hover:border-primary/50 transition-all cursor-pointer flex flex-col items-center justify-center gap-3 text-center">
+<div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center group-hover:scale-110 transition-transform">
+<img alt="Apple" class="w-6 h-6 object-contain" data-alt="Sleek silver Apple logo on a clean gray background representing Apple Search Ads" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1515zt-JGlUUB0fMSbLFGV2jDL19BuFee6-VavvijVpDRlLGbJn7V9_8tkbi1yJ5HSl9NMHyOMSOMQqI1wLOqkIT6GKSuiBI8KErk-vkopwSKeBsy4KWZhSe1EJcn0-4MOU8KBjPqVMi2d33qzIGyX-EYbvuSPrZR_pJjA9_c5MX2PmD6tHlVSfXc8mYJGlwHFeWYEKxTNkZUq6N4iWr1USbTZJh9-gzFhnjPQBrkmqdA_v15ZDM7Kb0zW3CgGfnQhWGSLXwk2pc"/>
+</div>
+<span class="text-xs font-bold tracking-tight text-slate-700">Apple Ads</span>
+</div>
+<div class="group bg-surface-container-lowest p-4 rounded-xl border-outline-variant/15 border border-dashed hover:border-primary/50 transition-all cursor-pointer flex flex-col items-center justify-center gap-3 text-center">
+<div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center group-hover:scale-110 transition-transform">
+<img alt="Microsoft" class="w-6 h-6 object-contain" data-alt="Microsoft four-colored square logo icon on a white background with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBZjd1mOt-KH8tbTignRCCfjNYA0hv-uWFyD8rQPIZGkLfVbBoFyQ-LfuNdiHGxEXST5pc5-7LIz-V5vAYuGi5kE-5VzRV_5uBR93LwocHCXMbBu5C8LrrJ1E-_B20rjaY34nIvT1y_M42t09QF6zs0ZELxXkmNOMK1R1tGs4ZhkeTMSZsZSJl_H_nfkezW7U2Xdk0mEysu2fBZGqjU5jN5lvhZLiSj8_qH_w_m9k9d8e2uYOIt-LVUWC8o2zkTPq_uOO9mPFJtMQ"/>
+</div>
+<span class="text-xs font-bold tracking-tight text-slate-700">Microsoft</span>
+</div>
+</div>
+</section>
+<!-- Connected Platforms Grid -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<div>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-1">Active Integrations</h3>
+<p class="text-slate-500 text-sm">Managing data streams across 6 enterprise platforms.</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full">
+<div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+<span class="text-[11px] font-bold text-slate-600 uppercase tracking-tight">Real-time Syncing</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Platform Card: Meta -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
+<img alt="Meta" class="w-5 h-5" data-alt="Meta logo blue icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeAdPAp7TPsQNnrC9eY7fLV2yc-1kbLWcZ3zSn_i-kFaRj-k9zntB_YlOlmS9MOTy9qJlm9fIOCi_-pRG3CkpZ-JifBeeZyanWe0WuntiC7aMN8vgcQlMIyfrLYaAIj_dXHbEYu_hmrkJZ2bcDEz_L_gJ7eI9Obg5IIIu-DqgVSE3tdu7N4rXyvvzYevJ7n53BQdrbgYrQcrLI7g4aBK5peW3nBdtjtNuDbNC-LDsaePOUks4KLoKCl2VIfPxq9F-PdnETGYmrHQM"/>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 tracking-tight">Meta Business</h4>
+<p class="text-[11px] font-medium text-slate-400 uppercase tracking-widest">Active</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 text-emerald-600 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                HEALTHY
+                            </div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Accounts</span>
+<span class="text-lg font-bold text-slate-900">12 Connected</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Last Sync</span>
+<span class="text-xs font-medium text-slate-600">2m ago</span>
+</div>
+</div>
+<button class="w-full py-2.5 bg-surface-container-low hover:bg-surface-container-high text-slate-700 text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Manage Connection
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Platform Card: Google -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center">
+<img alt="Google" class="w-5 h-5" data-alt="Google logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz9zQAF-aT0kmRMYSCWiUikUrjkWWrsZcX0scvwIJodT6yx-XRwZJIm541sCw4qYhG9tfUK3lz9an3buXTxm0Q_00_qbw_BVtOVE2kh6ViBb-G8HeCTJn_OAcK9L8vzzvLmr96C5Kk7Q_O0Ymhz7VIl6xz_CWTk-or1VMm9aBj1UvcjIc4F0ldZlUATXYevYcsC89OwwmU_hWTzirT-BUbHulm2rwT3v7B0tXxvoVeDMgr89ua8P6q4LGnmMTn1zt56s7TJekHHGQ"/>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 tracking-tight">Google Ads</h4>
+<p class="text-[11px] font-medium text-slate-400 uppercase tracking-widest">Active</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 text-emerald-600 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                HEALTHY
+                            </div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Accounts</span>
+<span class="text-lg font-bold text-slate-900">4 Connected</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Last Sync</span>
+<span class="text-xs font-medium text-slate-600">5m ago</span>
+</div>
+</div>
+<button class="w-full py-2.5 bg-surface-container-low hover:bg-surface-container-high text-slate-700 text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Manage Connection
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Platform Card: TikTok -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-950 flex items-center justify-center">
+<img alt="TikTok" class="w-5 h-5" data-alt="TikTok logo white icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMJyxex6RlpdRPLTYeosqFhRgM-S5wqlet-mtkS_iOZvGP-U2ycbF-pddsUC5N2DwsV6FTCKNHjtPogzhMS_zsGETvIw4UYvkaVm9Kil-SJMEx-7Zm19iVK5xBDLtAa3oid2p56zeTAKt05aKFA5rBgImRefUgZToqeeVaIy9sqc3WI7n8to-lDKwiVlhlU-QJCGEYpyFAjQI-Toa8L2HLtZBa_-FTVy5mPPQpN8T7LqQzQACgF6Wn9bLz3SPmOlgXm0S0cbJdsyU"/>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 tracking-tight">TikTok for Biz</h4>
+<p class="text-[11px] font-medium text-slate-400 uppercase tracking-widest">Active</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 text-emerald-600 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                HEALTHY
+                            </div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Accounts</span>
+<span class="text-lg font-bold text-slate-900">8 Connected</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Last Sync</span>
+<span class="text-xs font-medium text-slate-600">8m ago</span>
+</div>
+</div>
+<button class="w-full py-2.5 bg-surface-container-low hover:bg-surface-container-high text-slate-700 text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Manage Connection
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Platform Card: LinkedIn -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+<img alt="LinkedIn" class="w-5 h-5" data-alt="LinkedIn logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwfOgX2m-wWc_WJFDbHIHkwhQ5jtYzfnIn2FUVzlFvexg5cHs75BoFVN-Nryw0TbJgSYbfsEfSququcq2UMVGAEepiNvnQPwJqlfoj9zRCeNN0lu-YJWF4yDKlzjQoGRN36Cw0Y7mzjKkglJ4KjxGONEAyNorej03Q4QlYtrsHldJx6X49jfB5vXo1_IRaGBe4gsuJ16f67GUkqZrTu7Sk18MgpAfVoFcG9mkmjYcGih4IRid0yR48P4S_O77cli9il3vy5D3l_js"/>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 tracking-tight">LinkedIn Marketing</h4>
+<p class="text-[11px] font-medium text-slate-400 uppercase tracking-widest">Active</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-amber-50 text-amber-600 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">sync</span>
+                                RE-AUTH REQ
+                            </div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Accounts</span>
+<span class="text-lg font-bold text-slate-900">3 Connected</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Last Sync</span>
+<span class="text-xs font-medium text-slate-600">45m ago</span>
+</div>
+</div>
+<button class="w-full py-2.5 bg-primary/5 hover:bg-primary/10 text-primary text-sm font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Refresh Token
+                            <span class="material-symbols-outlined text-[16px]">refresh</span>
+</button>
+</div>
+<!-- Platform Card: Apple -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+<img alt="Apple" class="w-5 h-5" data-alt="Apple logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD947EBWELYqPo5jWWvt4JJYoZBiyG_PlWaWFRWrSEV9iQNku3t0mONqB9UB1YxwK1MTe1TDac56mg_GxZtmqj7SReQGiJeXjS8_q5TbXuY3Yf_PDIM_q5Z1TLaK_eGGzgi4R2vEiVVmcowvwyBGgIgUeZZqYesJ2e_TCgFFOh0kKdID-1_xHaehru2lgRSLw34OERFiZ0fqGQ8ghbn--eXjKyn4BPyjkz-u7Z5ayrtFf7sc9fdJLe2oajsrZeL3JqY6PlLCtOPbho"/>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 tracking-tight">Apple Search Ads</h4>
+<p class="text-[11px] font-medium text-slate-400 uppercase tracking-widest">Active</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 text-emerald-600 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                HEALTHY
+                            </div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Accounts</span>
+<span class="text-lg font-bold text-slate-900">1 Connected</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Last Sync</span>
+<span class="text-xs font-medium text-slate-600">12m ago</span>
+</div>
+</div>
+<button class="w-full py-2.5 bg-surface-container-low hover:bg-surface-container-high text-slate-700 text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Manage Connection
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Platform Card: Microsoft -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-300 hover:translate-y-[-4px]">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
+<img alt="Microsoft" class="w-5 h-5" data-alt="Microsoft logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAod_Dllz8CBomEpBLXBIolbOk00nTSHe1nr4lTvwsiLg1bvzrk_na6LgRnsXMa4dAW_9x3ntA19_iKKnOiESmSlyHJSwls645tx_fkMVbXL6OXOxIupV6rufxruBGbklD6Ht_z02aTNGti0runmhLznZRHV5HFam3lZtRxV8yw8uaIyrEf7frRRfYKw8wXkyKF6grt6gP-oFODwwecoXfcT0I273PGvwIVXucswkN4xiBMzEi0r5ruMqP5lNGkbqjE059M3s_rSX8"/>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 tracking-tight">Microsoft Advertising</h4>
+<p class="text-[11px] font-medium text-slate-400 uppercase tracking-widest">Active</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 text-emerald-600 rounded text-[10px] font-bold">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                HEALTHY
+                            </div>
+</div>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Accounts</span>
+<span class="text-lg font-bold text-slate-900">6 Connected</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-[11px] font-bold text-slate-400 uppercase">Last Sync</span>
+<span class="text-xs font-medium text-slate-600">21m ago</span>
+</div>
+</div>
+<button class="w-full py-2.5 bg-surface-container-low hover:bg-surface-container-high text-slate-700 text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2">
+                            Manage Connection
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Audit Log / Freshness Panel -->
+<section class="mt-12 bg-surface-container-low rounded-2xl p-8 border border-outline-variant/10">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<h3 class="text-lg font-bold text-slate-900 mb-2">Platform Health Audit</h3>
+<p class="text-slate-500 text-sm max-w-xl">Every channel is monitored for API uptime and data consistency. AdMuscle performs automated reconciliation every 15 minutes to ensure your dashboard reflects actual ad server reality.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center p-3 bg-white rounded-xl shadow-sm min-w-[100px]">
+<span class="text-2xl font-bold text-primary">99.9%</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">API Uptime</span>
+</div>
+<div class="flex flex-col items-center p-3 bg-white rounded-xl shadow-sm min-w-[100px]">
+<span class="text-2xl font-bold text-primary">14ms</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Avg Latency</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for Global Action -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-white rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</body></html>

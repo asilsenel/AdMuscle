@@ -19,6 +19,16 @@ class Settings(BaseSettings):
     supabase_service_role_key: str
     supabase_jwt_secret: str
     supabase_workspace_bucket: str = "copilot-workspaces"
+    token_encryption_key: str | None = None
+    oauth_state_secret: str | None = None
+    frontend_base_url: str | None = None
+    google_ads_client_id: str | None = None
+    google_ads_client_secret: str | None = None
+    google_ads_developer_token: str | None = None
+    google_ads_redirect_uri: str | None = None
+    meta_app_id: str | None = None
+    meta_app_secret: str | None = None
+    meta_redirect_uri: str | None = None
     claude_bin: str = "claude"
     claude_ads_repo: Path = WORKSPACE_ROOT / "claude-ads-main"
     google_ads_copilot_repo: Path = WORKSPACE_ROOT / "google-ads-copilot-main"

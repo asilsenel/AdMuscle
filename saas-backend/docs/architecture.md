@@ -11,6 +11,17 @@ backend stays in Python to reduce operational split-brain during Phase 1.
 - `google-ads-copilot-main` remains an external workspace contract.
 - `saas-backend` owns tenancy, persistence, orchestration, and artifact storage.
 
+## Tenant and user model
+
+- Users live in Supabase `auth.users`.
+- Tenants are first-class agency workspaces.
+- `tenant_memberships` maps many users to many tenants with owner/admin/manager/analyst/viewer roles.
+- Clients belong to tenants.
+- Connected ad accounts belong to tenant + client scope, not directly to a user.
+
+This is the Phase 1.75 change that makes "one user can see multiple tenants"
+possible without reusing `auth.uid()` as the tenant primary key.
+
 ## Claude Ads mechanics captured here
 
 - Routing lives in `claude-ads-main/ads/SKILL.md`.
@@ -30,7 +41,7 @@ backend stays in Python to reduce operational split-brain during Phase 1.
 
 ## Execution flow
 
-1. API validates `tenant_id` and `client_id`.
+1. API validates the bearer token and resolves tenant membership.
 2. `AuditRun` is persisted with redacted request payload.
 3. `ClaudeAdsRunner` writes run-scoped inputs under `var/artifacts/...`.
 4. The runner either simulates, uses installed Claude Ads skills, or syncs the
@@ -45,5 +56,15 @@ backend stays in Python to reduce operational split-brain during Phase 1.
 - The FastAPI layer verifies the bearer token with Supabase Auth before any
   audit run starts.
 - Each SQLAlchemy transaction sets the request JWT claims and switches to the
-  `authenticated` database role so `auth.uid()`-based RLS policies can apply to
+  `authenticated` database role so membership-based RLS policies can apply to
   ORM queries too.
+
+## Account connection flow
+
+1. Frontend lists accessible tenants via `GET /api/v1/tenants`.
+2. Frontend creates or selects a client under the chosen tenant.
+3. Frontend calls the tenant/client-scoped Google or Meta connect endpoint.
+4. Backend persists an `oauth_connection_state` row and signs a short-lived state token.
+5. Provider callback exchanges the auth code for tokens.
+6. Tokens are encrypted at rest and saved into `connected_accounts`.
+7. The connected account list becomes available per tenant/client, and tokens can be refreshed or disconnected later.

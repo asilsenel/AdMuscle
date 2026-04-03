@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AdMuscle | Recommendations Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container": "#eceef0",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed": "#002113",
+                        "outline": "#777587",
+                        "tertiary-container": "#006e4b",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#6ffbbe",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#565e74",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-primary": "#c3c0ff",
+                        "secondary-container": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-container": "#dad7ff",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-container": "#67f4b7",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#001d35",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#464555",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#005338"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between h-16 px-6 shadow-sm shadow-slate-200/50 dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">AdMuscle</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-indigo-500 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-indigo-600 dark:text-indigo-400 font-semibold transition-colors duration-200" href="#">Recommendations</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-indigo-500 transition-colors duration-200" href="#">Campaigns</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container rounded-full transition-all">apps</button>
+<img alt="User Profile" class="h-8 w-8 rounded-full object-cover ring-2 ring-surface-container" data-alt="professional portrait of a creative director in a minimalist studio setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCutzCS0M0wF-j7J5SfO0KG6tjhnMcAr9Sdt7-k3Z0N_bLyKYYuz6SzSVjjpPKV8dhwi4DoHNcElBVjbqpuExp9B1Zv0LqL5VxgqU7lp9LIYgZKeAR2RioP6KgG3Fh9-VAErAgfiP4Lg7B3Ayerg4jKIWYiyLBO12DuUKUPL_cCbk-380_6afHj9p1-q-L__4hCq2-5NX7rrCLPQTk32M-cGR62HXppdwqTd0iitH56QEc33kpBZ1X27Ie7At-4mUIKt6vYZDUBly8"/>
+</div>
+</header>
+<!-- Side Navigation Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f7f9fb] dark:bg-slate-900 border-r border-slate-200/10 hidden md:flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="h-8 w-8 bg-primary rounded flex items-center justify-center text-white font-bold">A</div>
+<div>
+<h1 class="text-lg font-extrabold tracking-tighter text-slate-900 dark:text-white">AdMuscle</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Media OS</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 p-4 flex-grow overflow-y-auto">
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-lg">dashboard</span> Overview
+            </div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-lg">hub</span> Channels
+            </div>
+<div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm rounded-lg hover:translate-x-1 transition-all duration-200 cursor-pointer text-sm font-semibold">
+<span class="material-symbols-outlined text-lg">auto_awesome</span> Recommendations
+            </div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-lg">checklist_rtl</span> Approval Queue
+            </div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-lg">play_circle</span> Executions
+            </div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-lg">palette</span> Creatives
+            </div>
+<div class="mt-auto border-t border-slate-200/10 pt-4">
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined text-lg">settings</span> Settings
+                </div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:pl-64 pt-16 min-h-screen">
+<div class="max-w-6xl mx-auto p-8">
+<!-- Header & Filter Bar Section -->
+<div class="mb-10 space-y-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface">Recommendations</h2>
+<p class="text-on-surface-variant mt-1 max-w-lg">AI-driven optimizations detected across your active channels. Approve to execute immediately.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-lowest text-on-surface px-4 py-2 rounded-lg text-sm font-medium border border-outline-variant/15 hover:bg-surface-container-high transition-all">Export Report</button>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-5 py-2 rounded-lg text-sm font-semibold shadow-md active:scale-95 transition-transform">Run New Audit</button>
+</div>
+</div>
+<!-- Horizontal Filters -->
+<div class="flex flex-wrap items-center gap-4 bg-surface-container-low p-2 rounded-xl">
+<div class="flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-lg border border-outline-variant/15 text-sm">
+<span class="text-on-surface-variant mr-2">Platform:</span>
+<select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0">
+<option>All Platforms</option>
+<option>Meta</option>
+<option>Google Ads</option>
+<option>TikTok</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-lg border border-outline-variant/15 text-sm">
+<span class="text-on-surface-variant mr-2">Risk:</span>
+<select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0">
+<option>All Levels</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container-lowest px-3 py-1.5 rounded-lg border border-outline-variant/15 text-sm">
+<span class="text-on-surface-variant mr-2">Urgency:</span>
+<select class="bg-transparent border-none p-0 text-sm font-semibold focus:ring-0">
+<option>Most Recent</option>
+<option>Highest Impact</option>
+<option>Critical</option>
+</select>
+</div>
+<div class="h-6 w-px bg-outline-variant/30 mx-2"></div>
+<div class="flex gap-2">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold tracking-tight">Active: 12</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold tracking-tight">Reviewed: 45</span>
+</div>
+</div>
+</div>
+<!-- Recommendations Grid/List -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Recommendation Card 1: Expanded/Focus State -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 overflow-hidden transition-all hover:shadow-xl hover:shadow-slate-200/40">
+<div class="p-6">
+<div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-blue-50 flex items-center justify-center">
+<img alt="Meta Logo" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoCwMb-sBlW8Kp8acz8mY0MlCXpuEQH5rWroNwQax92WnvYp4Fbiu6UjEG9BR2Rtdlx0nOj_8J2BxFinvs_7MoObidrZ4oAukiL92bhckfS3_FELmyuTlxTBT31ynk9AkDO6Uq9B5q0fAKxF9HU91BNNTuZHHzAvwhuYz4sZaTb79qAbDXX8L7biFyIoy9Xji8ZPs4KDNHS239AD83jM59VahBH1wABiaSqyC-e2hofoBpDic-VC4FEJnSPKar9QoA6wrjVLben6c"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-bold text-on-surface tracking-tight">Pause Low-ROAS Ad Set</h3>
+<span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[10px] font-extrabold uppercase tracking-widest">New</span>
+</div>
+<p class="text-sm text-on-surface-variant font-medium">Meta Ads • Campaign: Summer 24 Core</p>
+</div>
+</div>
+<div class="flex items-center gap-8 text-right">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Impact</p>
+<p class="text-lg font-bold text-tertiary-container">+$1,200<span class="text-xs font-medium">/mo</span></p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Risk</p>
+<div class="flex items-center gap-1 text-sm font-bold text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#005338]"></span>
+                                        Low
+                                    </div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex gap-4 items-start mb-6">
+<span class="material-symbols-outlined text-primary text-xl">psychology</span>
+<div>
+<p class="text-sm text-on-surface leading-relaxed">Ad set <span class="font-bold">"Retargeting_LAL_1%"</span> has yielded a ROAS below 1.2x for 14 consecutive days while frequency has peaked at 4.2. Action prevents further budget waste.</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-[92%] h-full bg-primary"></div>
+</div>
+<span class="text-xs font-bold text-primary">92% Confidence Score</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<div class="flex items-center gap-4">
+<button class="text-sm text-on-surface-variant font-semibold hover:text-on-surface transition-colors">View Deep Analysis</button>
+<button class="text-sm text-on-surface-variant font-semibold hover:text-on-surface transition-colors">Discard</button>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-low text-on-surface px-6 py-2 rounded-lg text-sm font-semibold hover:bg-surface-container-high transition-all">Review Later</button>
+<button class="bg-primary text-white px-8 py-2 rounded-lg text-sm font-semibold shadow-lg shadow-primary/20 hover:translate-y-[-1px] active:scale-95 transition-all">Approve &amp; Apply</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recommendation Card 2: Medium Risk -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 p-6 transition-all hover:shadow-xl hover:shadow-slate-200/40">
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-emerald-50 flex items-center justify-center">
+<img alt="Google Logo" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWIeB3GiXLoWKClnlBU19iN3snEcvHRove_bL0VIiVyHlNjR50E6XMzvOqsbAntqm-S4mWpb5oQzrcMLbARtpwMo2saKc6P4InidoqUZv5C7cV6BujAWay0MqUKLKLWRBT70ucRybcLouhLxIwN41kaBRPjZV6WqUTkTqBI48CbRLhQGgNvdOJhN6az0K_N8fAAHihTuIl15dFb1kkeRhlfZ9B0n-HdcQhZ9DGOj0HLEFCSxq54zStkKJWMJT9NPVoI5PPJ_SZ38s"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-bold text-on-surface tracking-tight">Shift Budget to Search</h3>
+<span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded text-[10px] font-extrabold uppercase tracking-widest">Reviewed</span>
+</div>
+<p class="text-sm text-on-surface-variant font-medium">Google Ads • Multi-Campaign Opt.</p>
+</div>
+</div>
+<div class="flex items-center gap-8 text-right">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Impact</p>
+<p class="text-lg font-bold text-tertiary-container">+$3,450<span class="text-xs font-medium">/mo</span></p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Risk</p>
+<div class="flex items-center gap-1 text-sm font-bold text-amber-600">
+<span class="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b]"></span>
+                                    Medium
+                                </div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_down</button>
+</div>
+</div>
+<p class="mt-4 text-sm text-on-surface-variant line-clamp-1">Detection of high search intent keywords in current PMax campaign suggests moving $200/day to specific Search Ad Groups for higher conversion control.</p>
+</div>
+<!-- Recommendation Card 3: High Risk / High Impact -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 p-6 transition-all hover:shadow-xl hover:shadow-slate-200/40">
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-black flex items-center justify-center">
+<img alt="TikTok Logo" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRfoHPNbdkgO1-blYs8LL5LppfVwSDA5M_yMokypD6ZVxInk93Mhhfb_C8bTXeNL1ko4ZlDgp2J4SkQceY0AEKw9CBzt8938-D1z8BkkXlC0X9q267HumA9xtr72YBkt0YieTEznOgqu_J8uM9dp1gkJFqJ2saKgVzk36M6x0YcUCrI2REPPxxMourD7OBs6sf3uvMNQJKtZM-9ksplpPvZRiEgLJlYCVruMHmVPs5r8KpS4n6JHE7zZQmtMQF29b16J4ByiaaOuY"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-bold text-on-surface tracking-tight">Creative Refresh Required</h3>
+<span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded text-[10px] font-extrabold uppercase tracking-widest">New</span>
+</div>
+<p class="text-sm text-on-surface-variant font-medium">TikTok Ads • Account-wide fatigue</p>
+</div>
+</div>
+<div class="flex items-center gap-8 text-right">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Impact</p>
+<p class="text-lg font-bold text-tertiary-container">+$5,800<span class="text-xs font-medium">/mo</span></p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Risk</p>
+<div class="flex items-center gap-1 text-sm font-bold text-rose-600">
+<span class="w-2 h-2 rounded-full bg-rose-600 shadow-[0_0_8px_#e11d48]"></span>
+                                    High
+                                </div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_down</button>
+</div>
+</div>
+<p class="mt-4 text-sm text-on-surface-variant line-clamp-1">Creative fatigue detected across 85% of active spend. CVR dropped 34% WoW. High risk due to potential brand saturation if not rotated immediately.</p>
+</div>
+<!-- Empty State / Data Visualization Sidebar Suggestion -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 p-6 transition-all hover:shadow-xl hover:shadow-slate-200/40">
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-lg bg-blue-50 flex items-center justify-center">
+<img alt="Meta Logo" class="w-6 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV_6SwSQEc_rgMA5lP4U1hfx2-cANaczD4g2vnRUS741C4o1PSAsmWUs90A47L7RCYqoiwKqONnpQIAkoMLfsfZgJEJNZIBNrDqsXucSsUubuJRf2VaqsodREZeosIbOOyP4e3grjrnXxtqEp-kra4sMqMwP-Gpb9hKVAkvMIaxkZHFkU-KAeQvYm0X7ySB1q7Qha9s6Gwxz4TaSBjzwRTDOWZZ2W763lItewHpsHO3wwXQ2ZebfdfqIh0NzOi-N1RZS_zPmbEqvQ"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-lg font-bold text-on-surface tracking-tight">Enable Advantage+ Placements</h3>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-[10px] font-extrabold uppercase tracking-widest">Approved</span>
+</div>
+<p class="text-sm text-on-surface-variant font-medium">Meta Ads • Campaign: LeadGen 1</p>
+</div>
+</div>
+<div class="flex items-center gap-8 text-right">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Impact</p>
+<p class="text-lg font-bold text-tertiary-container">+$450<span class="text-xs font-medium">/mo</span></p>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Risk</p>
+<div class="flex items-center gap-1 text-sm font-bold text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#005338]"></span>
+                                            Low
+                                        </div>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_down</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Stats / Quick Actions -->
+<div class="space-y-6">
+<div class="bg-primary/5 rounded-xl border border-primary/10 p-6">
+<h4 class="text-sm font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">bolt</span>
+                                Weekly Forecast
+                            </h4>
+<div class="space-y-4">
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Est. Savings</p>
+<p class="text-2xl font-extrabold text-on-surface">$12,400</p>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="w-[65%] h-full bg-primary"></div>
+</div>
+<p class="text-xs text-on-surface-variant">65% of identified optimizations have been approved this week.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/15 p-6">
+<h4 class="text-sm font-bold text-on-surface mb-4">Auto-Execution Rules</h4>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs font-medium">
+<span class="text-on-surface-variant">ROAS &lt; 1.0 (Meta)</span>
+<span class="text-tertiary">ON</span>
+</div>
+<div class="flex items-center justify-between text-xs font-medium">
+<span class="text-on-surface-variant">Bid Ceiling (Google)</span>
+<span class="text-on-surface-variant opacity-50">OFF</span>
+</div>
+<div class="flex items-center justify-between text-xs font-medium">
+<span class="text-on-surface-variant">Frequency &gt; 5.0</span>
+<span class="text-tertiary">ON</span>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-outline-variant/15 rounded-lg text-xs font-bold text-on-surface-variant hover:bg-surface-container-low transition-all">Configure AI Agent</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation (Anchor) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-lg border-t border-slate-200/10 flex items-center justify-around h-16 z-50">
+<div class="flex flex-col items-center justify-center text-slate-500 font-medium">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Overview</span>
+</div>
+<div class="flex flex-col items-center justify-center text-indigo-600 font-semibold">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-[10px]">AI Tools</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 font-medium">
+<span class="material-symbols-outlined">hub</span>
+<span class="text-[10px]">Channels</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 font-medium">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Account</span>
+</div>
+</nav>
+</body></html>

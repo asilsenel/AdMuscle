@@ -49,11 +49,12 @@ def main() -> int:
     access_token, user_id = extract_session(auth_response)
     print(f"Authenticated Supabase user: {user_id}")
 
-    ensure_tenant(supabase=supabase, user_id=user_id)
-    client_id = ensure_client(supabase=supabase, user_id=user_id)
+    tenant_id = ensure_tenant(supabase=supabase, user_id=user_id)
+    client_id = ensure_client(supabase=supabase, tenant_id=tenant_id)
+    print(f"Using tenant_id: {tenant_id}")
     print(f"Using client_id: {client_id}")
 
-    payload = build_audit_payload(user_id=user_id, client_id=client_id)
+    payload = build_audit_payload(tenant_id=tenant_id, client_id=client_id)
     response_json = trigger_audit(
         api_base_url=api_base_url,
         api_v1_prefix=api_v1_prefix,
@@ -69,7 +70,7 @@ def main() -> int:
         supabase_anon_key=supabase_anon_key,
         access_token=access_token,
         bucket_name=bucket_name,
-        user_id=user_id,
+        tenant_id=tenant_id,
         client_id=client_id,
     )
     print("E2E simulate flow completed successfully.")
@@ -124,23 +125,47 @@ def extract_session(auth_response: Any) -> tuple[str, str]:
     return str(access_token), str(user_id)
 
 
-def ensure_tenant(*, supabase: Client, user_id: str) -> None:
+def ensure_tenant(*, supabase: Client, user_id: str) -> str:
+    existing_membership = (
+        supabase.table("tenant_memberships")
+        .select("tenant_id")
+        .eq("user_id", user_id)
+        .eq("status", "active")
+        .limit(1)
+        .execute()
+    )
+    membership_rows = _ensure_response_data(existing_membership, "tenant membership lookup", allow_empty=True)
+    if membership_rows:
+        return str(membership_rows[0]["tenant_id"])
+
+    tenant_id = str(uuid4())
     tenant_payload = {
-        "id": user_id,
-        "slug": f"tenant-{user_id[:8]}",
-        "name": f"E2E Tenant {user_id[:8]}",
+        "id": tenant_id,
+        "slug": f"tenant-{tenant_id[:8]}",
+        "name": f"E2E Tenant {tenant_id[:8]}",
         "status": "active",
+        "created_by": user_id,
         "settings": {"seeded_by": "tests/test_e2e_simulate.py"},
-        "workspace_root": f"supabase://{os.getenv('SUPABASE_WORKSPACE_BUCKET', DEFAULT_BUCKET)}/{user_id}/",
+        "workspace_root": f"supabase://{os.getenv('SUPABASE_WORKSPACE_BUCKET', DEFAULT_BUCKET)}/{tenant_id}/",
     }
-    supabase.table("tenants").upsert(tenant_payload).execute()
+    supabase.table("tenants").insert(tenant_payload).execute()
+    membership_payload = {
+        "tenant_id": tenant_id,
+        "user_id": user_id,
+        "role": "owner",
+        "status": "active",
+        "is_default": True,
+        "invited_by": user_id,
+    }
+    supabase.table("tenant_memberships").insert(membership_payload).execute()
+    return tenant_id
 
 
-def ensure_client(*, supabase: Client, user_id: str) -> str:
+def ensure_client(*, supabase: Client, tenant_id: str) -> str:
     existing_response = (
         supabase.table("clients")
         .select("id,client_key")
-        .eq("tenant_id", user_id)
+        .eq("tenant_id", tenant_id)
         .eq("client_key", TEST_CLIENT_KEY)
         .limit(1)
         .execute()
@@ -151,7 +176,7 @@ def ensure_client(*, supabase: Client, user_id: str) -> str:
 
     client_payload = {
         "id": str(uuid4()),
-        "tenant_id": user_id,
+        "tenant_id": tenant_id,
         "client_key": TEST_CLIENT_KEY,
         "name": "E2E Simulate Client",
         "industry": "SaaS",
@@ -170,9 +195,9 @@ def ensure_client(*, supabase: Client, user_id: str) -> str:
     return client_payload["id"]
 
 
-def build_audit_payload(*, user_id: str, client_id: str) -> dict[str, Any]:
+def build_audit_payload(*, tenant_id: str, client_id: str) -> dict[str, Any]:
     return {
-        "tenant_id": user_id,
+        "tenant_id": tenant_id,
         "client_id": client_id,
         "command": "audit",
         "business_context": {
@@ -299,10 +324,10 @@ def verify_workspace_uploads(
     supabase_anon_key: str,
     access_token: str,
     bucket_name: str,
-    user_id: str,
+    tenant_id: str,
     client_id: str,
 ) -> None:
-    prefix = f"{user_id}/{client_id}/workspace/ads"
+    prefix = f"{tenant_id}/{client_id}/workspace/ads"
     storage = build_storage_client(
         supabase_url=supabase_url,
         api_key=supabase_anon_key,

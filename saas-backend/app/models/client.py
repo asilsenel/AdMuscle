@@ -40,4 +40,11 @@ class Client(Base):
 
     tenant: Mapped["Tenant"] = relationship(back_populates="clients")
     audit_runs: Mapped[list["AuditRun"]] = relationship(back_populates="client")
-
+    connected_accounts: Mapped[list["ConnectedAccount"]] = relationship(
+        back_populates="client",
+        cascade="all, delete-orphan",
+    )
+    oauth_states: Mapped[list["OAuthConnectionState"]] = relationship(
+        back_populates="client",
+        cascade="all, delete-orphan",
+    )

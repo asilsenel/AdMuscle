@@ -3,10 +3,15 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from app.api.deps import AuthenticatedAgencyUser, get_claude_ads_runner, get_current_user, get_db
+from app.api.deps import (
+    AuthenticatedAgencyUser,
+    get_claude_ads_runner,
+    get_current_user,
+    get_db,
+    require_client_in_tenant,
+    require_tenant_access,
+)
 from app.models.audit_run import AuditCommand, AuditRun, AuditRunStatus
-from app.models.client import Client
-from app.models.tenant import Tenant
 from app.schemas.audit import AuditRunRequest, AuditRunResponse, OutputArtifact
 from app.services.claude_ads_runner import ClaudeAdsExecutionResult, ClaudeAdsRunner
 
@@ -21,19 +26,13 @@ def run_audit(
     runner: ClaudeAdsRunner = Depends(get_claude_ads_runner),
     current_user: AuthenticatedAgencyUser = Depends(get_current_user),
 ) -> AuditRunResponse:
-    if request.tenant_id != current_user.tenant_id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="The authenticated tenant cannot access the requested tenant scope.",
-        )
-
-    tenant = db.get(Tenant, request.tenant_id)
-    if tenant is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Tenant not found.")
-
-    client = db.get(Client, request.client_id)
-    if client is None or client.tenant_id != request.tenant_id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found.")
+    tenant_access = require_tenant_access(
+        db=db,
+        current_user=current_user,
+        tenant_id=request.tenant_id,
+    )
+    tenant = tenant_access.tenant
+    client = require_client_in_tenant(db=db, tenant_id=tenant.id, client_id=request.client_id)
 
     audit_run = AuditRun(
         tenant_id=request.tenant_id,

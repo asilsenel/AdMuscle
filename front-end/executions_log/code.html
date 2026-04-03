@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AdMuscle Executions Log</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#131b2e",
+            "surface-container": "#eceef0",
+            "on-background": "#191c1e",
+            "background": "#f7f9fb",
+            "on-error": "#ffffff",
+            "primary-container": "#4f46e5",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c7c4d8",
+            "surface": "#f7f9fb",
+            "primary-fixed-dim": "#c3c0ff",
+            "surface-variant": "#e0e3e5",
+            "on-tertiary-fixed": "#002113",
+            "outline": "#777587",
+            "tertiary-container": "#006e4b",
+            "surface-container-highest": "#e0e3e5",
+            "tertiary-fixed": "#6ffbbe",
+            "inverse-on-surface": "#eff1f3",
+            "secondary": "#565e74",
+            "primary": "#3525cd",
+            "secondary-fixed": "#dae2fd",
+            "inverse-primary": "#c3c0ff",
+            "secondary-container": "#dae2fd",
+            "secondary-fixed-dim": "#bec6e0",
+            "on-primary-container": "#dad7ff",
+            "surface-dim": "#d8dadc",
+            "on-secondary-container": "#5c647a",
+            "on-tertiary-container": "#67f4b7",
+            "surface-tint": "#4d44e3",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#0f0069",
+            "surface-bright": "#f7f9fb",
+            "inverse-surface": "#2d3133",
+            "primary-fixed": "#e2dfff",
+            "on-primary-fixed-variant": "#3323cc",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#464555",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary-fixed-variant": "#3f465c",
+            "surface-container-low": "#f2f4f6",
+            "tertiary": "#005338"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      font-size: 1.25rem;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .status-completed { box-shadow: 0 0 8px #006e4b; background-color: #006e4b; }
+    .status-pending { box-shadow: 0 0 8px #565e74; background-color: #565e74; }
+    .status-failed { box-shadow: 0 0 8px #ba1a1a; background-color: #ba1a1a; }
+    .status-rolledback { box-shadow: 0 0 8px #3525cd; background-color: #3525cd; }
+
+    /* Editorial Edge Headlines */
+    h1, h2, h3 { tracking: -0.02em; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Side Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f7f9fb] dark:bg-slate-900 border-r border-slate-200/10 flex flex-col gap-1 p-4">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-white font-bold">A</div>
+<div>
+<div class="text-lg font-extrabold tracking-tighter text-slate-900 dark:text-white">AdMuscle</div>
+<div class="text-[10px] uppercase tracking-widest text-slate-500">Media OS</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">dashboard</span> Overview
+      </div>
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">hub</span> Channels
+      </div>
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">auto_awesome</span> Recommendations
+      </div>
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">checklist_rtl</span> Approval Queue
+      </div>
+<!-- Active State for Executions -->
+<div class="flex items-center gap-3 p-2 px-3 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm rounded-lg hover:translate-x-1 transition-all duration-200 cursor-pointer text-sm font-semibold">
+<span class="material-symbols-outlined">play_circle</span> Executions
+      </div>
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">science</span> Experiments
+      </div>
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">palette</span> Creatives
+      </div>
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">health_and_safety</span> Tracking Health
+      </div>
+</nav>
+<div class="pt-4 border-t border-slate-200/10">
+<div class="flex items-center gap-3 p-2 px-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-all duration-200 cursor-pointer rounded-lg text-sm font-medium">
+<span class="material-symbols-outlined">settings</span> Settings
+      </div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-64 h-16 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/10 flex items-center justify-between px-8">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-slate-400" placeholder="Search system actions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">apps</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ml-2">
+<img alt="User" data-alt="professional headshot of a tech executive in a clean studio setting with neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4wqZt2aydBYKhHp_jWng6lGmlY5tu3ulKL-v3gNs-bmgIp6FYFOhr8mZtL01BzR9-58X2ONEcvFZNzQCmZVzzpMqn_HYP1ZV05IPuk2FFXCH72yBOgtOh1QwhjR-YC--ckwUtmojca4sYpC2oYHqBSwIas8O9Mf0Q1f39fFOXcNrgLPxYaaSCv8gY0U4fQvPgrGKOqc8qtKD0DCgh9TlwokGGs7ekqNh_5arPr_nZPzP9rlAismEduvmR_t_HzSC-utWozLtxA_o"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 mt-16 p-8 min-h-screen">
+<!-- Editorial Page Header -->
+<div class="mb-10 flex items-end justify-between">
+<div>
+<h1 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Executions Log</h1>
+<p class="text-secondary font-medium">An auditable, high-precision history of all system-orchestrated actions across your media stack.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/15 rounded-lg text-sm font-semibold text-secondary hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span> Filter
+        </button>
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant/15 rounded-lg text-sm font-semibold text-secondary hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">download</span> Export CSV
+        </button>
+</div>
+</div>
+<!-- Metrics Bar (Contextual) -->
+<div class="grid grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10">
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-1">Total Executions (24h)</div>
+<div class="text-2xl font-bold text-on-surface">1,402</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10">
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-1">Success Rate</div>
+<div class="text-2xl font-bold text-tertiary-container flex items-center gap-2">99.2% <span class="text-xs font-medium text-tertiary">+0.4%</span></div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10">
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-1">Pending Actions</div>
+<div class="text-2xl font-bold text-on-surface">12</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10">
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-1">Anomalies Detected</div>
+<div class="text-2xl font-bold text-error">0</div>
+</div>
+</div>
+<!-- Execution Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden border border-outline-variant/10">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 border-b border-outline-variant/10">
+<th class="px-6 py-4 text-[10px] uppercase tracking-wider font-bold text-secondary">Execution ID</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-wider font-bold text-secondary">Action Name</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-wider font-bold text-secondary">Platform</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-wider font-bold text-secondary">Status</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-wider font-bold text-secondary">Date/Time</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-wider font-bold text-secondary">Approved By</th>
+<th class="px-6 py-4 text-[10px] uppercase tracking-wider font-bold text-secondary">Verification</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1: Completed -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-secondary group-hover:text-primary transition-colors">ex_82941_fb</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Bid Adjustment (Auto-Scale)</div>
+<div class="text-[11px] text-secondary">Campaign: Fall_Collection_2024</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-xs font-medium">Meta Ads</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center text-xs font-semibold text-tertiary">
+<span class="status-dot status-completed"></span> Completed
+              </span>
+</td>
+<td class="px-6 py-4 text-xs text-secondary">Oct 24, 14:02:11</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] text-primary font-bold">AS</div>
+<span class="text-xs font-medium">System (Auto)</span>
+</td>
+<td class="px-6 py-4 text-xs">
+<span class="text-tertiary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">verified</span> Verified</span>
+</td>
+</tr>
+<!-- Row 2: Failed -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-secondary group-hover:text-primary transition-colors">ex_82940_gg</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Creative Swap</div>
+<div class="text-[11px] text-secondary">Asset: video_launch_v2.mp4</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-xs font-medium">Google Ads</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center text-xs font-semibold text-error">
+<span class="status-dot status-failed"></span> Failed
+              </span>
+</td>
+<td class="px-6 py-4 text-xs text-secondary">Oct 24, 13:58:45</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<img alt="User" class="w-5 h-5 rounded-full" data-alt="close-up of a smiling male designer in a creative office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwrmqbcWZl0f17ZlhQ5QxpwhYkZd5eMDb14AgSJFWcFLO2b_b7TSiC7fXWtn4Z7N9ojNt07ifm6c2SX-1rVsRYMCKZnDF1v3fQGXBy7BPOCj0htjIj10gkhKxy3HadlP1sv1L68th-ZynHtS6G2JKlw7iOc3Ol04Yrmrna4uUQN06uvL1aRcWWf-rPzxqYvgkS4UVwzP-ym-xRJmH1JO_dpEJIu-nazftbase3MaR0bQ9DWkUFBtI_uOhn2L_8lzjaDvpSnC67hRQ"/>
+<span class="text-xs font-medium">Marcus Chen</span>
+</td>
+<td class="px-6 py-4 text-xs">
+<span class="text-secondary font-medium italic">API Error 403</span>
+</td>
+</tr>
+<!-- Row 3: Pending -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-secondary group-hover:text-primary transition-colors">ex_82939_tk</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Daily Budget Increase</div>
+<div class="text-[11px] text-secondary">Increase by +15%</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-xs font-medium">TikTok Ads</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center text-xs font-semibold text-secondary">
+<span class="status-dot status-pending"></span> Pending
+              </span>
+</td>
+<td class="px-6 py-4 text-xs text-secondary">Oct 24, 13:55:02</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[10px] text-slate-600 font-bold">JW</div>
+<span class="text-xs font-medium">Jessica Wu</span>
+</td>
+<td class="px-6 py-4 text-xs">
+<span class="text-secondary opacity-50">—</span>
+</td>
+</tr>
+<!-- Row 4: Rolled Back -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-secondary group-hover:text-primary transition-colors">ex_82938_fb</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Audience Exclusion Update</div>
+<div class="text-[11px] text-secondary">Segment: Past_Purchasers_30D</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-xs font-medium">Meta Ads</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center text-xs font-semibold text-primary">
+<span class="status-dot status-rolledback"></span> Rolled Back
+              </span>
+</td>
+<td class="px-6 py-4 text-xs text-secondary">Oct 24, 13:30:12</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] text-primary font-bold">AS</div>
+<span class="text-xs font-medium">System (Auto)</span>
+</td>
+<td class="px-6 py-4 text-xs">
+<span class="text-primary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">history</span> Reverted</span>
+</td>
+</tr>
+<!-- Row 5: Completed -->
+<tr class="group hover:bg-surface-container-low transition-colors cursor-pointer border-none">
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-secondary group-hover:text-primary transition-colors">ex_82937_gg</span>
+</td>
+<td class="px-6 py-4">
+<div class="text-sm font-semibold text-on-surface">Keyword Harvesting</div>
+<div class="text-[11px] text-secondary">Applied 42 new terms</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-xs font-medium">Google Ads</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center text-xs font-semibold text-tertiary">
+<span class="status-dot status-completed"></span> Completed
+              </span>
+</td>
+<td class="px-6 py-4 text-xs text-secondary">Oct 24, 12:45:59</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<img alt="User" class="w-5 h-5 rounded-full" data-alt="portrait of a focused professional woman in a modern minimalist office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl7UC8PudB-mLUxGX_wrmy35NoTeerMiodMcOfaahycscpgjpCL6emrOpGor0on7FvUzlIFqQotHauL4FEJbU5mOGm7BZpR6Tggm5Qz0LTRg3nHgsbFpHte5ICl024CoR2NaAa4zoPpZhGAoEAlMg--DD-UR4v-YUo2ZLLXU1oLkzGqUKPdG5jUJkMyZhsEUFbiPWfYmx0pRzunFoxemfXfkj0qPQQ0igu4C6kPUMFW8gnhqelbfaA2fY9XkGXRn9CkDYWZDfn-fA"/>
+<span class="text-xs font-medium">Elena Rodriguez</span>
+</td>
+<td class="px-6 py-4 text-xs">
+<span class="text-tertiary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-sm">verified</span> Verified</span>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Footer / Pagination -->
+<div class="p-4 bg-surface-container-low/30 border-t border-outline-variant/10 flex items-center justify-between">
+<div class="text-xs text-secondary font-medium">Showing 1-10 of 1,402 executions</div>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest border border-outline-variant/15 text-secondary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest border border-outline-variant/15 text-xs font-medium text-secondary hover:bg-surface-container-low transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest border border-outline-variant/15 text-xs font-medium text-secondary hover:bg-surface-container-low transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-surface-container-lowest border border-outline-variant/15 text-secondary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Detail Drawer Overlay (Simulated via static HTML structure as requested) -->
+<!-- This would usually be hidden/shown, but we show it as a high-end detail component on the side -->
+<div class="fixed top-16 right-0 w-96 h-[calc(100vh-64px)] bg-surface-container-lowest border-l border-outline-variant/15 shadow-2xl z-30 flex flex-col translate-x-full lg:translate-x-0 transition-transform duration-300">
+<div class="p-6 border-b border-outline-variant/10 flex items-center justify-between">
+<h3 class="text-lg font-bold">Execution Details</h3>
+<button class="text-secondary hover:text-on-surface">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<div>
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-3">Payload Summary</div>
+<div class="bg-surface-container-low p-4 rounded-lg font-mono text-[11px] leading-relaxed text-on-surface-variant overflow-x-hidden">
+<div class="text-primary-container mb-2">{</div>
+<div class="pl-4">"action": <span class="text-tertiary-container">"BID_UPDATE"</span>,</div>
+<div class="pl-4">"platform": <span class="text-tertiary-container">"meta_marketing_api"</span>,</div>
+<div class="pl-4">"params": {</div>
+<div class="pl-8">"ad_id": <span class="text-secondary">"238510294101"</span>,</div>
+<div class="pl-8">"new_bid": <span class="text-secondary">14.50</span>,</div>
+<div class="pl-8">"currency": <span class="text-secondary">"USD"</span></div>
+<div class="pl-4">},</div>
+<div class="pl-4">"reasoning": <span class="text-tertiary-container">"ROAS_ABOVE_THRESHOLD_3.4"</span></div>
+<div class="text-primary-container">}</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="text-[10px] uppercase tracking-widest text-secondary font-bold">Verification Log</div>
+<div class="relative space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/20">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-tertiary shadow-[0_0_8px_#005338]"></div>
+<div class="text-sm font-semibold">Post-Action Validation</div>
+<div class="text-xs text-secondary">Verified status code 200 via Meta API. Changes reflected in campaign live state.</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-primary shadow-[0_0_8px_#3525cd]"></div>
+<div class="text-sm font-semibold">Execution Confirmed</div>
+<div class="text-xs text-secondary">Orchestrator successfully pushed payload to platform destination.</div>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1 w-4 h-4 rounded-full bg-outline shadow-[0_0_8px_#777587]"></div>
+<div class="text-sm font-semibold">Action Requested</div>
+<div class="text-xs text-secondary">Triggered by: Scaling Playbook #42 (Efficiency Guardrails)</div>
+</div>
+</div>
+</div>
+<div>
+<button class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:opacity-90 active:scale-95 transition-all text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">refresh</span> Re-verify Execution
+          </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Responsive FAB - Only on Mobile (Suppressed for this desktop view as per instructions) -->
+</body></html>

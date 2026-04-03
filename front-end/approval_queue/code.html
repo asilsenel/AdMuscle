@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AdMuscle | Approval Queue</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .risk-glow-tertiary { box-shadow: 0 0 8px #005338; }
+        .risk-glow-amber { box-shadow: 0 0 8px #d97706; }
+        .risk-glow-rose { box-shadow: 0 0 8px #e11d48; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container": "#eceef0",
+                        "on-background": "#191c1e",
+                        "background": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-fixed": "#002113",
+                        "outline": "#777587",
+                        "tertiary-container": "#006e4b",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed": "#6ffbbe",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#565e74",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-primary": "#c3c0ff",
+                        "secondary-container": "#dae2fd",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-container": "#dad7ff",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-container": "#5c647a",
+                        "on-tertiary-container": "#67f4b7",
+                        "surface-tint": "#4d44e3",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface": "#191c1e",
+                        "on-surface-variant": "#464555",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-low": "#f2f4f6",
+                        "tertiary": "#005338"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm shadow-slate-200/50 dark:shadow-none font-['Inter'] tracking-[-0.02em] antialiased">
+<div class="flex items-center justify-between h-16 px-6 border-b border-slate-200/10">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">AdMuscle</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-200" href="#">Overview</a>
+<a class="text-indigo-600 dark:text-indigo-400 font-semibold transition-colors duration-200" href="#">Approval Queue</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-indigo-500 dark:hover:text-indigo-300 transition-colors duration-200" href="#">Creatives</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="apps">apps</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden border border-slate-200">
+<img alt="User Profile" data-alt="professional headshot of a creative director in a minimalist studio setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClXZnkUk81vYJQ7XPbo0P2TWwtp2taa0dNoxhH2_CZ7uJD_ENfd3ZSp3DFgbmykxNEa8kkP2-iTQpYmMj8jBAbnKGFRb-Qc1b392kc6UI5suw2RnZXeP-y67zUo4kxRSyEl2dj5wLrZGFpk42xWySHOPgjZ956d5QHYMIWuoTtfWkbufMnj3OIsJ7dHyRiVe2p5NuNy6DjcqGOe4_33yDtCvP0AqH9eUfppuTdlwv0Ny7PFXR9e3V8iiFLdcsefrVgaFfsXmTjbJ0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f7f9fb] dark:bg-slate-900 border-r border-slate-200/10 hidden lg:flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-extrabold tracking-tighter text-slate-900 dark:text-white leading-none">AdMuscle</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest mt-1">Media OS</p>
+</div>
+</div>
+<div class="flex flex-col gap-1 p-4 flex-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-indigo-600 shadow-sm rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="checklist_rtl">checklist_rtl</span>
+<span class="text-sm font-semibold">Approval Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary" data-icon="hub">hub</span>
+<span class="text-sm font-medium">Channels</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary" data-icon="palette">palette</span>
+<span class="text-sm font-medium">Creatives</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary" data-icon="bar_chart">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<div class="mt-8 mb-2 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">System</div>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary" data-icon="memory">memory</span>
+<span class="text-sm font-medium">Memory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all duration-200 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</div>
+<div class="p-4 mt-auto">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-2.5 rounded-lg text-sm font-semibold shadow-md active:scale-95 transition-transform">
+                New Campaign
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-16 min-h-screen">
+<div class="max-w-7xl mx-auto px-6 py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Approval Queue</h2>
+<p class="text-on-surface-variant max-w-xl">Review and authorize pending algorithmic changes. Every action here directly impacts campaign delivery and performance.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest text-on-surface-variant text-sm font-semibold rounded-lg border border-outline-variant/30 hover:bg-surface-container transition-colors">
+                        Reject Selected
+                    </button>
+<button class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all">
+                        Approve All Low-Risk
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats Tonal Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Pending Actions</p>
+<p class="text-3xl font-light text-on-surface">24</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Confidence Avg.</p>
+<p class="text-3xl font-light text-on-surface">92.4%</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Est. Monthly Lift</p>
+<p class="text-3xl font-light text-primary">+$12.4k</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Risk Exposure</p>
+<div class="flex items-center gap-2 mt-2">
+<div class="w-2 h-2 rounded-full bg-tertiary risk-glow-tertiary"></div>
+<span class="text-sm font-medium text-tertiary">Optimized</span>
+</div>
+</div>
+</div>
+<!-- Queue Layout: Asymmetric 3-column (Wide center) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Filters & Priority (Left) -->
+<div class="lg:col-span-3 space-y-8">
+<section>
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Filter Priority</h3>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between px-3 py-2 bg-surface-container-high rounded-lg text-sm font-medium text-on-surface">
+<span>High Priority</span>
+<span class="bg-rose-100 text-rose-700 px-2 py-0.5 rounded text-[10px] font-bold">04</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg text-sm font-medium">
+<span>Optimization</span>
+<span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-[10px] font-bold">12</span>
+</button>
+<button class="w-full flex items-center justify-between px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg text-sm font-medium">
+<span>Maintenance</span>
+<span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-[10px] font-bold">08</span>
+</button>
+</div>
+</section>
+<section>
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Risk Levels</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-4 h-4 rounded border border-slate-300 group-hover:border-primary transition-colors"></div>
+<span class="text-sm text-on-surface-variant">Low Risk (Green)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-4 h-4 rounded border border-slate-300 group-hover:border-primary transition-colors"></div>
+<span class="text-sm text-on-surface-variant">Medium Risk (Amber)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-4 h-4 rounded border border-slate-300 group-hover:border-primary transition-colors"></div>
+<span class="text-sm text-on-surface-variant">High Risk (Rose)</span>
+</label>
+</div>
+</section>
+</div>
+<!-- Main Queue (Center Wide) -->
+<div class="lg:col-span-6 space-y-6">
+<!-- Group: High Priority -->
+<div class="space-y-4">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-extrabold text-rose-600 uppercase tracking-[0.2em]">Priority: Critical</span>
+<div class="flex-1 h-px bg-rose-100"></div>
+</div>
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:shadow-lg hover:shadow-slate-200/50 transition-all cursor-pointer group">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface tracking-tight">Bid Cap Increase: Q4 Scaling</h4>
+<p class="text-xs text-slate-400">Meta Ads • Campaign: "Nexus_Brand_Awareness"</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-rose-50 px-2 py-1 rounded">
+<div class="w-1.5 h-1.5 rounded-full bg-rose-600 risk-glow-rose"></div>
+<span class="text-[10px] font-bold text-rose-700 uppercase">High Risk</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8 border-t border-slate-50 pt-4">
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Confidence</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-indigo-600 h-full w-[94%]"></div>
+</div>
+<span class="text-xs font-semibold text-on-surface">94%</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Expected Lift</p>
+<p class="text-sm font-bold text-tertiary">+12.4% ROAS</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:shadow-lg hover:shadow-slate-200/50 transition-all cursor-pointer group">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface tracking-tight">Negatve Keyword Flush: Inactive terms</h4>
+<p class="text-xs text-slate-400">Google Ads • Portfolio: "SaaS_Performance"</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-amber-50 px-2 py-1 rounded">
+<div class="w-1.5 h-1.5 rounded-full bg-amber-600 risk-glow-amber"></div>
+<span class="text-[10px] font-bold text-amber-700 uppercase">Medium Risk</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8 border-t border-slate-50 pt-4">
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Confidence</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-indigo-600 h-full w-[81%]"></div>
+</div>
+<span class="text-xs font-semibold text-on-surface">81%</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Expected Lift</p>
+<p class="text-sm font-bold text-tertiary">-$4.2k Waste</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: Standard Optimization -->
+<div class="space-y-4 pt-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.2em]">Standard Optimizations</span>
+<div class="flex-1 h-px bg-slate-100"></div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 hover:shadow-lg hover:shadow-slate-200/50 transition-all cursor-pointer group">
+<div class="p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface tracking-tight">Daily Budget Reallocation (Auto)</h4>
+<p class="text-xs text-slate-400">All Channels • Global Ecosystem</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-emerald-50 px-2 py-1 rounded">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-600 risk-glow-tertiary"></div>
+<span class="text-[10px] font-bold text-emerald-700 uppercase">Low Risk</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Audit Trail & Preview (Right) -->
+<div class="lg:col-span-3">
+<div class="sticky top-24 space-y-6">
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="p-4 border-b border-slate-50">
+<h3 class="text-sm font-bold text-on-surface">Change Audit Trail</h3>
+</div>
+<div class="p-6 space-y-8 relative">
+<!-- Line -->
+<div class="absolute left-9 top-8 bottom-8 w-px bg-slate-100"></div>
+<div class="relative flex gap-4">
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-white">
+<span class="material-symbols-outlined text-[14px]" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-on-surface">Proposed by AdMuscle AI</p>
+<p class="text-[10px] text-slate-400">Oct 24, 2023 • 09:12 AM</p>
+<div class="mt-2 p-2 bg-slate-50 rounded text-[11px] text-slate-600 leading-relaxed italic">
+                                            "Based on 48h trend analysis, high conversion probability detected in UK/FR segments."
+                                        </div>
+</div>
+</div>
+<div class="relative flex gap-4">
+<div class="z-10 w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 ring-4 ring-white">
+<span class="material-symbols-outlined text-[14px]" data-icon="person">person</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-slate-500">Awaiting Approval</p>
+<p class="text-[10px] text-slate-400">Requires Admin Level Access</p>
+<div class="mt-3 flex gap-2">
+<div class="h-6 w-6 rounded-full bg-slate-100 border border-slate-200">
+<img alt="Approver" class="rounded-full" data-alt="close-up portrait of a male data analyst in a clean modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDABqLS9EtsCW7xJtd7lyx10ZM0RjzbdddKnDmEpPk8x5D8vTr9hfp8VuxES6329pGUuyYdwYpBxUIecIvDo1PAbWPncCHXiyHOPkvDcgeoTrNP_QGwHzTMkfHXDWu3mFcB-6JhRUl2Bzl_UFyVajGXgS5aEZnbuaxm8HKwwV8JMqLgnb3O9FqWQkisZGGMBXtOOtnsEcL0KXCZoIKaMSKGthxk_wHC_rTpKzfhSwWqEXxlt1Pj0d0EVMJsT-ZNL7EWcXaNGXhfaPU"/>
+</div>
+<span class="text-[11px] text-slate-600 py-1">Marcus Thorne (You)</span>
+</div>
+</div>
+</div>
+<div class="relative flex gap-4">
+<div class="z-10 w-6 h-6 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-300 ring-4 ring-white">
+<span class="material-symbols-outlined text-[14px]" data-icon="published_with_changes">published_with_changes</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-medium text-slate-400 italic">Deployment Pending</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50/50 border-t border-slate-100">
+<button class="w-full py-2 bg-indigo-600 text-white text-xs font-bold rounded shadow-md hover:bg-indigo-700 transition-colors">
+                                    Approve Nexus_Brand_Awareness
+                                </button>
+</div>
+</div>
+<!-- System Stability Badge -->
+<div class="bg-gradient-to-br from-slate-900 to-indigo-950 p-6 rounded-xl text-white">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-indigo-400" data-icon="verified_user">verified_user</span>
+<h4 class="text-sm font-bold">Stable State Engine</h4>
+</div>
+<p class="text-[11px] text-indigo-200 leading-relaxed mb-4">The current proposed changes have a <span class="text-white font-bold">0.02%</span> estimated drift from core campaign objectives. AdMuscle ensures no breaking changes occur during deployment.</p>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-indigo-400 h-full w-[99.8%] shadow-[0_0_10px_#818cf8]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - suppressed for details-heavy view but included as per prompt logic if this were a landing screen -->
+<!-- (In this case, the action is in the header/audit trail as requested for specialized UI) -->
+<!-- Footer Space -->
+<div class="h-24 lg:h-8"></div>
+</body></html>
